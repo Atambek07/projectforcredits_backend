@@ -91,8 +91,8 @@ class RefreshTokenView(APIView):
             if getattr(settings, 'SIMPLE_JWT', {}).get('ROTATE_REFRESH_TOKENS', False):
                 set_refresh_cookie(response, token)
             return response
-        except TokenError as e:
-            return Response({'detail': str(e)}, status=status.HTTP_401_UNAUTHORIZED)
+        except TokenError:
+            return Response({'detail': 'Invalid or expired token'}, status=status.HTTP_401_UNAUTHORIZED)
 
 
 @extend_schema(tags=['Auth'])
