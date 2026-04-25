@@ -1,19 +1,19 @@
 # CreditBank Backend
 
-A Django REST Framework backend for the CreditBank application.
+Бэкенд на Django REST Framework для приложения CreditBank.
 
-## Tech Stack
+## Технологический стек
 
-- Python 3.11
-- Django 4.2
-- Django REST Framework
-- JWT Authentication (djangorestframework-simplejwt)
-- OpenAPI/Swagger (drf-spectacular)
-- PostgreSQL / SQLite
+* Python 3.11
+* Django 4.2
+* Django REST Framework
+* JWT-аутентификация (djangorestframework-simplejwt)
+* OpenAPI/Swagger (drf-spectacular)
+* PostgreSQL / SQLite
 
-## Quick Start
+## Быстрый старт
 
-### Local Development (SQLite)
+### Локальная разработка (SQLite)
 
 ```bash
 pip install -r requirements.txt
@@ -30,48 +30,55 @@ cp .env.example .env
 docker-compose up --build
 ```
 
-## API Documentation
+## API-документация
 
-- Swagger UI: http://localhost:8000/api/docs/
-- OpenAPI Schema: http://localhost:8000/api/schema/
+* Swagger UI: http://localhost:8000/api/docs/
+* OpenAPI схема: http://localhost:8000/api/schema/
 
-## Endpoints
+## Эндпоинты
 
-### Auth
-- `POST /api/auth/login` - Login with email/password
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/logout` - Logout (clears refresh cookie)
-- `POST /api/auth/refresh` - Refresh access token
-- `GET /api/auth/me` - Current user info
+### Аутентификация (Auth)
 
-### Profile
-- `GET /api/profile` - Get profile
-- `PATCH /api/profile` - Update profile
+* `POST /api/auth/login` — Вход по email/паролю
+* `POST /api/auth/register` — Регистрация нового пользователя
+* `POST /api/auth/logout` — Выход (очищает refresh-cookie)
+* `POST /api/auth/refresh` — Обновление access-токена
+* `GET /api/auth/me` — Информация о текущем пользователе
 
-### Loans
-- `GET /api/loans` - List loans
-- `POST /api/loans` - Create loan application
-- `GET /api/loans/{id}` - Get loan details
-- `PATCH /api/loans/{id}` - Update loan
-- `GET /api/loans/{id}/schedule` - Payment schedule
+### Профиль (Profile)
 
-### Payments
-- `GET /api/payments` - List payments
-- `POST /api/payments` - Create payment
-- `GET /api/payments/{id}` - Get payment details
+* `GET /api/profile` — Получить профиль
+* `PATCH /api/profile` — Обновить профиль
 
-### Dashboard
-- `GET /api/dashboard` - Aggregated statistics
+### Кредиты (Loans)
 
-### Scoring
-- `POST /api/scoring/predict` - Credit score prediction
+* `GET /api/loans` — Список кредитов
+* `POST /api/loans` — Создать заявку на кредит
+* `GET /api/loans/{id}` — Получить детали кредита
+* `PATCH /api/loans/{id}` — Обновить кредит
+* `GET /api/loans/{id}/schedule` — График платежей
 
-### Batch
-- `POST /api/batch/run` - Batch scoring
+### Платежи (Payments)
 
-## User Roles
+* `GET /api/payments` — Список платежей
+* `POST /api/payments` — Создать платеж
+* `GET /api/payments/{id}` — Получить детали платежа
 
-- `client` - Can manage own loans and payments
-- `moderator` - Can view and manage all loans
-- `admin_it` - IT administrator
-- `admin_bank` - Bank administrator
+### Дашборд (Dashboard)
+
+* `GET /api/dashboard` — Сводная статистика
+
+### Скоринг (Scoring)
+
+* `POST /api/scoring/predict` — Прогноз кредитного скоринга
+
+### Пакетная обработка (Batch)
+
+* `POST /api/batch/run` — Пакетный скоринг
+
+## Роли пользователей
+
+* `client` — Может управлять своими кредитами и платежами
+* `moderator` — Может просматривать и управлять всеми кредитами
+* `admin_it` — IT-администратор
+* `admin_bank` — Администратор банка
